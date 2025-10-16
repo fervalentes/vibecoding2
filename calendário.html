@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agenda Mágica</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #87CEEB, #4682B4);
+      font-family: 'Georgia', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sparkles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      animation: float 5s infinite ease-in-out, fade 3s infinite ease-in-out;
+      opacity: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes fade {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.8; }
+    }
+
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+      animation: twinkle 4s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    .calendar-container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 40px;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 0 30px rgba(70, 130, 180, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .calendar-container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(135, 206, 235, 0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: shimmer 25s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0 0; }
+      to { background-position: 100px 100px; }
+    }
+
+    .calendar-container > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #4682B4;
+      margin-bottom: 30px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(135, 206, 235, 0.4);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    select, button {
+      padding: 10px 16px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      background: #B0E0E6;
+      color: #333;
+      box-shadow: 0 0 5px rgba(70, 130, 180, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    select:hover, button:hover {
+      background: #87CEEB;
+    }
+
+    .calendar-days, .calendar-dates {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+
+    .calendar-days div {
+      background: #F0F8FF;
+      font-weight: bold;
+      padding: 14px 0;
+      border-radius: 10px;
+      color: #4682B4;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .calendar-dates div {
+      background: #F5F8FA;
+      padding: 18px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      font-size: 1.1rem;
+      color: #333;
+      transition: 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .calendar-dates div:hover {
+      background: #B0E0E6;
+      transform: scale(1.05);
+    }
+
+    .calendar-dates .today {
+      background: linear-gradient(145deg, #87CEEB, #B0E0E6);
+      color: #000;
+      font-weight: bold;
+      border: 2px solid #4682B4;
+      box-shadow: 0 0 10px rgba(70, 130, 180, 0.4);
+    }
+
+    .calendar-dates .has-event::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      background: #FFD700;
+      border-radius: 50%;
+    }
+
+    .event-form, .event-list {
+      margin-top: 20px;
+      background: #F0F8FF;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(70, 130, 180, 0.3);
+    }
+
+    .event-form h3, .event-list h3 {
+      color: #4682B4;
+      margin-bottom: 15px;
+    }
+
+    .event-form input, .event-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #B0E0E6;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .event-form button {
+      margin-right: 10px;
+    }
+
+    .event-list ul {
+      list-style: none;
+    }
+
+    .event-list li {
+      padding: 10px;
+      background: #fff;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .event-list button {
+      padding: 5px 10px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .calendar-container {
+        padding: 20px;
+      }
+
+      .calendar-dates div, .calendar-days div {
+        font-size: 0.9rem;
+        padding: 12px 0;
+      }
+
+      .event-form, .event-list {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="stars" id="stars"></div>
+  <div class="calendar-container">
+    <h1>Agenda Mágica - Cinderela</h1>
+
+    <div class="calendar-header">
+      <select id="monthSelect"></select>
+      <select id="yearSelect"></select>
+      <button id="todayBtn">Hoje</button>
+    </div>
+
+    <div class="calendar">
+      <div class="calendar-days">
+        <div>Dom</div>
+        <div>Seg</div>
+        <div>Ter</div>
+        <div>Qua</div>
+        <div>Qui</div>
+        <div>Sex</div>
+        <div>Sáb</div>
+      </div>
+      <div class="calendar-dates" id="calendarDates">
+        <!-- Datas inseridas por JS -->
+      </div>
+    </div>
+
+    <div class="event-form" id="eventForm" style="display: none;">
+      <h3>Adicionar Evento</h3>
+      <input type="text" id="eventTitle" placeholder="Título do evento" />
+      <input type="time" id="eventTime" />
+      <textarea id="eventDesc" placeholder="Descrição do evento"></textarea>
+      <button id="saveEvent">Salvar</button>
+      <button id="cancelEvent">Cancelar</button>
+    </div>
+
+    <div class="event-list" id="eventList" style="display: none;">
+      <h3>Eventos do Dia <span id="selectedDate"></span></h3>
+      <ul id="events"></ul>
+    </div>
+  </div>
+
+  <script>
+    const monthSelect = document.getElementById('monthSelect');
+    const yearSelect = document.getElementById('yearSelect');
+    const calendarDates = document.getElementById('calendarDates');
+    const todayBtn = document.getElementById('todayBtn');
+    const eventForm = document.getElementById('eventForm');
+    const eventList = document.getElementById('eventList');
+    const eventTitle = document.getElementById('eventTitle');
+    const eventTime = document.getElementById('eventTime');
+    const eventDesc = document.getElementById('eventDesc');
+    const saveEvent = document.getElementById('saveEvent');
+    const cancelEvent = document.getElementById('cancelEvent');
+    const selectedDate = document.getElementById('selectedDate');
+    const eventsList = document.getElementById('events');
+    const sparkles = document.getElementById('sparkles');
+    const stars = document.getElementById('stars');
+
+    const months = [
+      "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+      "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+    ];
+
+    months.forEach((m, i) => {
+      const option = new Option(m, i);
+      monthSelect.appendChild(option);
+    });
+
+    for (let y = 1980; y <= 2100; y++) {
+      const option = new Option(y, y);
+      yearSelect.appendChild(option);
+    }
+
+    let events = JSON.parse(localStorage.getItem('events')) || {};
+    let selectedDay = null;
+
+    function renderCalendar(month, year) {
+      calendarDates.innerHTML = '';
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = new Date();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        calendarDates.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const day = document.createElement('div');
+        day.textContent = d;
+
+        if (
+          d === today.getDate() &&
+          month === today.getMonth() &&
+          year === today.getFullYear()
+        ) {
+          day.classList.add('today');
+        }
+
+        const dateKey = `${year}-${month + 1}-${d}`;
+        if (events[dateKey] && events[dateKey].length > 0) {
+          day.classList.add('has-event');
+        }
+
+        day.addEventListener('click', () => {
+          selectedDay = { day: d, month, year };
+          selectedDate.textContent = `${d} de ${months[month]} de ${year}`;
+          showEventForm();
+          showEvents(dateKey);
+        });
+
+        calendarDates.appendChild(day);
+      }
+    }
+
+    function showEventForm() {
+      eventForm.style.display = 'block';
+      eventList.style.display = 'block';
+      eventTitle.value = '';
+      eventTime.value = '';
+      eventDesc.value = '';
+    }
+
+    function showEvents(dateKey) {
+      eventsList.innerHTML = '';
+      const dayEvents = events[dateKey] || [];
+      if (dayEvents.length === 0) {
+        eventsList.innerHTML = '<li>Nenhum evento para este dia.</li>';
+      } else {
+        dayEvents.forEach((event, index) => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <div>
+              <strong>${event.title}</strong> (${event.time})<br>
+              ${event.description}
+            </div>
+            <div>
+              <button onclick="editEvent('${dateKey}', ${index})">Editar</button>
+              <button onclick="deleteEvent('${dateKey}', ${index})">Excluir</button>
+            </div>
+          `;
+          eventsList.appendChild(li);
+        });
+      }
+    }
+
+    function saveEventData() {
+      if (!selectedDay || !eventTitle.value) return;
+      const dateKey = `${selectedDay.year}-${selectedDay.month + 1}-${selectedDay.day}`;
+      if (!events[dateKey]) events[dateKey] = [];
+      events[dateKey].push({
+        title: eventTitle.value,
+        time: eventTime.value,
+        description: eventDesc.value
+      });
+      localStorage.setItem('events', JSON.stringify(events));
+      renderCalendar(selectedDay.month, selectedDay.year);
+      showEvents(dateKey);
+      eventForm.style.display = 'none';
+    }
+
+    function editEvent(dateKey, index) {
+      const event = events[dateKey][index];
+      eventTitle.value = event.title;
+      eventTime.value = event.time;
+      eventDesc.value = event.description;
+      deleteEvent(dateKey, index);
+      showEventForm();
+    }
+
+    function deleteEvent(dateKey, index) {
+      events[dateKey].splice(index, 1);
+      if (events[dateKey].length === 0) delete events[dateKey];
+      localStorage.setItem('events', JSON.stringify(events));
+      renderCalendar(selectedDay.month, selectedDay.year);
+      showEvents(dateKey);
+    }
+
+    function createSparkles() {
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 5}s`;
+        sparkles.appendChild(sparkle);
+      }
+    }
+
+    function createStars() {
+      for (let i = 0; i < 30; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.animationDelay = `${Math.random() * 4}s`;
+        stars.appendChild(star);
+      }
+    }
+
+    createSparkles();
+    createStars();
+
+    const now = new Date();
+    monthSelect.value = now.getMonth();
+    yearSelect.value = now.getFullYear();
+    renderCalendar(now.getMonth(), now.getFullYear());
+
+    monthSelect.addEventListener('change', () => {
+      renderCalendar(+monthSelect.value, +yearSelect.value);
+      eventForm.style.display = 'none';
+      eventList.style.display = 'none';
+    });
+
+    yearSelect.addEventListener('change', () => {
+      renderCalendar(+monthSelect.value, +yearSelect.value);
+      eventForm.style.display = 'none';
+      eventList.style.display = 'none';
+    });
+
+    todayBtn.addEventListener('click', () => {
+      const now = new Date();
+      monthSelect.value = now.getMonth();
+      yearSelect.value = now.getFullYear();
+      renderCalendar(now.getMonth(), now.getFullYear());
+      eventForm.style.display = 'none';
+      eventList.style.display = 'none';
+    });
+
+    saveEvent.addEventListener('click', saveEventData);
+    cancelEvent.addEventListener('click', () => {
+      eventForm.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

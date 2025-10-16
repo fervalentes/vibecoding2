@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fernanda Valente </title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --crimson: #DC143C;
+      --gold: #FFD700;
+      --deep-black: #0A0A0A;
+      --charcoal: #1A1A1A;
+      --cherry-pink: #FFB7C5;
+      --cream: #FFF8F0;
+      --gray: #666;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--deep-black) 0%, var(--charcoal) 50%, #2A0A0A 100%);
+      color: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Cherry Blossoms */
+    .cherry-blossom {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, var(--cherry-pink) 0%, rgba(255, 183, 197, 0.3) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+      box-shadow: 0 0 10px var(--cherry-pink);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.3;
+      }
+    }
+
+    /* Floating Lanterns */
+    .lantern {
+      position: fixed;
+      width: 30px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--crimson) 0%, #8B0000 100%);
+      border-radius: 5px;
+      pointer-events: none;
+      z-index: 1;
+      animation: float-up linear infinite;
+      box-shadow: 0 0 20px var(--gold), inset 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .lantern::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50% 50% 0 0;
+    }
+
+    .lantern::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 15px;
+      background: var(--gold);
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(50px) rotate(10deg);
+        opacity: 0;
+      }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(220, 20, 60, 0.3);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 10px var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--crimson);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 3rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+      text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.5rem;
+      color: var(--crimson);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson) 0%, #8B0000 100%);
+      color: var(--gold);
+      box-shadow: 0 5px 20px rgba(220, 20, 60, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(220, 20, 60, 0.6);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--deep-black);
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .profile-circle {
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--gold) 100%);
+      padding: 5px;
+      margin: 0 auto;
+      position: relative;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .profile-circle::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 2px solid var(--cherry-pink);
+      opacity: 0.3;
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 30px var(--crimson), 0 0 60px var(--gold);
+      }
+      50% {
+        box-shadow: 0 0 50px var(--crimson), 0 0 100px var(--gold);
+      }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .profile-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      color: var(--gold);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(220, 20, 60, 0.1);
+      border: 1px solid rgba(220, 20, 60, 0.3);
+      border-radius: 15px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      background: rgba(220, 20, 60, 0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(220, 20, 60, 0.3);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--cream);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+    }
+
+    .skill-category h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--crimson);
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .skill-percentage {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%);
+      border-radius: 10px;
+      transition: width 1s ease;
+      box-shadow: 0 0 10px var(--crimson);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-tag {
+      padding: 0.6rem 1.2rem;
+      background: rgba(220, 20, 60, 0.2);
+      border: 1px solid var(--crimson);
+      border-radius: 25px;
+      color: var(--cream);
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .skill-tag:hover {
+      background: var(--crimson);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: rgba(26, 26, 26, 0.8);
+      border: 1px solid rgba(220, 20, 60, 0.3);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--gold);
+      box-shadow: 0 15px 40px rgba(220, 20, 60, 0.4);
+    }
+
+    .project-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--gold) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--deep-black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.3) 100%);
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .project-description {
+      color: var(--cream);
+      opacity: 0.8;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .project-link {
+      color: var(--crimson);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .project-link:hover {
+      color: var(--gold);
+      gap: 1rem;
+    }
+
+    /* Timeline Section */
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--crimson) 0%, var(--gold) 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -3.5rem;
+      top: 0;
+      width: 15px;
+      height: 15px;
+      background: var(--gold);
+      border: 3px solid var(--crimson);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--gold);
+    }
+
+    .timeline-year {
+      color: var(--cherry-pink);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-description {
+      color: var(--cream);
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--gold) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--deep-black);
+    }
+
+    .contact-details h3 {
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-details a {
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: all 0.3s ease;
+    }
+
+    .contact-details a:hover {
+      color: var(--crimson);
+      opacity: 1;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: rgba(220, 20, 60, 0.2);
+      border: 1px solid var(--crimson);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--crimson);
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(220, 20, 60, 0.5);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(220, 20, 60, 0.3);
+      border-radius: 10px;
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .submit-btn {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--crimson) 0%, #8B0000 100%);
+      color: var(--gold);
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(220, 20, 60, 0.4);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(220, 20, 60, 0.6);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem;
+      border-top: 1px solid rgba(220, 20, 60, 0.3);
+      background: rgba(10, 10, 10, 0.8);
+    }
+
+    footer p {
+      color: var(--cream);
+      opacity: 0.7;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--crimson);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--gold) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-black);
+      font-size: 1.5rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: 0 5px 20px rgba(220, 20, 60, 0.5);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px) rotate(360deg);
+      box-shadow: 0 8px 30px rgba(220, 20, 60, 0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+
+      .profile-circle {
+        width: 300px;
+        height: 300px;
+      }
+
+      .about-content,
+      .skills-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cherry Blossoms Container -->
+  <div id="cherry-blossoms"></div>
+  
+  <!-- Lanterns Container -->
+  <div id="lanterns"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">FV</div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Fernanda Valente</h1>
+        <p class="subtitle">Estudante de Programação</p>
+        <p>Apaixonada por criar experiências digitais que unem arte, tecnologia e educação. Inspirada pela coragem de Mulan, busco transformar ideias em realidade através do código.</p>
+        <div class="cta-buttons">
+          <a href="#contato" class="btn btn-primary">Entre em Contato</a>
+          <a href="#projetos" class="btn btn-secondary">Ver Projetos</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="profile-circle">
+          <div class="profile-inner">🌸</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="sobre">
+    <h2 class="section-title">Sobre Mim</h2>
+    <div class="about-content">
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="stat-number">3+</span>
+          <span class="stat-label">Anos de Estudo</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Projetos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Dedicação</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Criatividade</span>
+        </div>
+      </div>
+      <div>
+        <p style="margin-bottom: 1.5rem;">Olá! Sou a Fernanda, estudante de programação apaixonada por crianças e arte. Assim como a arte encanta os olhos e a música toca o coração, acredito que a tecnologia pode emocionar e transformar.</p>
+        <p style="margin-bottom: 1.5rem;">Tenho uma paixão especial por crianças, pois nelas encontro a pureza da imaginação e a energia da descoberta. Meu trabalho como desenvolvedora é inspirado nesses três pilares: a alegria infantil, a expressividade da arte e a harmonia da música.</p>
+        <p>Minha paixão por arte, música e educação me guia na criação de experiências digitais que são funcionais e inspiradoras. Busco trazer a mesma coragem e criatividade de Mulan para meus projetos, unindo design elegante e tecnologia inovadora.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="habilidades">
+    <h2 class="section-title">Minhas Habilidades</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3>Habilidades Técnicas</h3>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">HTML/CSS</span>
+            <span class="skill-percentage">85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="85"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-percentage">75%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="75"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">React</span>
+            <span class="skill-percentage">70%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="70"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">PHP</span>
+            <span class="skill-percentage">80%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="80"></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Habilidades Pessoais</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Criatividade</span>
+          <span class="skill-tag">Trabalho em Equipe</span>
+          <span class="skill-tag">Comunicação</span>
+          <span class="skill-tag">Resolução de Problemas</span>
+          <span class="skill-tag">Adaptabilidade</span>
+          <span class="skill-tag">Empatia</span>
+          <span class="skill-tag">Organização</span>
+          <span class="skill-tag">Atenção aos Detalhes</span>
+        </div>
+        <h3 style="margin-top: 2rem;">Interesses</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Desenvolvimento Web</span>
+          <span class="skill-tag">Design de Interfaces</span>
+          <span class="skill-tag">Tecnologia Educacional</span>
+          <span class="skill-tag">Arte Digital</span>
+          <span class="skill-tag">Animação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projetos">
+    <h2 class="section-title">Meus Projetos</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-image">📚</div>
+        <div class="project-content">
+          <h3 class="project-title">Quiz Interativo</h3>
+          <p class="project-description">Aplicativo web de quiz com timer, feedback visual e sistema de pontuação dinâmico.</p>
+          <a href="quiz/quiz.html" target="_blank" rel="noopener noreferrer" class="project-link">Ver mais →</a>  <!-- Link atualizado para abrir em nova aba -->
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-image">🎨</div>
+        <div class="project-content">
+          <h3 class="project-title">Agenda de Eventos</h3>
+          <p class="project-description">Agenda de eventos com design inspirado em festivais culturais asiáticos.</p>
+          <a href="calendário.html" target="_blank" rel="noopener noreferrer" class="project-link">Ver mais →</a>  <!-- Link atualizado para abrir em nova aba -->
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-image">📊</div>
+        <div class="project-content">
+          <h3 class="project-title">Dashboard Analítico</h3>
+          <p class="project-description">Dashboard interativo com gráficos e dados editáveis em tempo real.</p>
+          <a href="dashboard/dash.html" target="_blank" rel="noopener noreferrer" class="project-link">Ver mais →</a>  <!-- Link atualizado para abrir em nova aba -->
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-image">🛍️</div>
+        <div class="project-content">
+          <h3 class="project-title">Loja Virtual</h3>
+          <p class="project-description">E-commerce completo com carrinho de compras e sistema de pagamento.</p>
+          <a href="loja.html" target="_blank" rel="noopener noreferrer" class="project-link">Ver mais →</a>  <!-- Link atualizado para abrir em nova aba -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experiencia">
+    <h2 class="section-title">Minha Jornada</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <p class="timeline-year">2023 - Presente</p>
+        <h3 class="timeline-title">Estudante de Programação</h3>
+        <p class="timeline-description">Focada em desenvolvimento front-end, UI/UX design e criação de experiências digitais inspiradoras para crianças.</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-year">2022 - 2023</p>
+        <h3 class="timeline-title">Curso de Design de Interfaces</h3>
+        <p class="timeline-description">Especialização em design centrado no usuário, com foco em criar experiências intuitivas e visualmente atraentes.</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-year">2021 - 2022</p>
+        <h3 class="timeline-title">Voluntariado em Educação Infantil</h3>
+        <p class="timeline-description">Trabalho com crianças, desenvolvendo atividades educativas e criativas que inspiraram minha abordagem ao design de interfaces.</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-year">2020</p>
+        <h3 class="timeline-title">Início da Jornada na Tecnologia</h3>
+        <p class="timeline-description">Descoberta da paixão por programação e design, iniciando estudos em HTML, CSS e JavaScript.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contato">
+    <h2 class="section-title">Vamos Conversar!</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p style="margin-bottom: 2rem;">Estou sempre aberta a novas oportunidades, colaborações criativas ou simplesmente para conversar sobre tecnologia, arte ou projetos inspiradores!</p>
+        
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-details">
+            <h3>Email</h3>
+            <a href="mailto:fvalente.santana@gmail.com">fvalente.santana@gmail.com</a>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-details">
+            <h3>Localização</h3>
+            <p style="opacity: 0.8;">Madrid, Espanha</p>
+          </div>
+        </div>
+        
+        <div>
+          <h3 style="color: var(--gold); margin-bottom: 1rem;">Redes Sociais</h3>
+          <div class="social-links">
+            <a href="#" class="social-link">in</a>
+            <a href="#" class="social-link">gh</a>
+            <a href="#" class="social-link">ig</a>
+            <a href="#" class="social-link">be</a>
+          </div>
+        </div>
+      </div>
+      
+      <form class="contact-form">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="Seu nome completo" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Assunto</label>
+          <input type="text" placeholder="Sobre o que você quer falar?">
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea placeholder="Sua mensagem..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Enviar Mensagem</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Fernanda Valente. Inspirado pela coragem de Mulan.</p>
+    <div class="footer-links">
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos de Uso</a>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">↑</div>
+
+  <script>
+    // Create cherry blossoms
+    function createCherryBlossoms() {
+      const container = document.getElementById('cherry-blossoms');
+      for (let i = 0; i < 25; i++) {
+        const blossom = document.createElement('div');
+        blossom.className = 'cherry-blossom';
+        blossom.style.left = `${Math.random() * 100}vw`;
+        blossom.style.animationDuration = `${Math.random() * 10 + 15}s`;
+        blossom.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(blossom);
+      }
+    }
+
+    // Create lanterns
+    function createLanterns() {
+      const container = document.getElementById('lanterns');
+      for (let i = 0; i < 10; i++) {
+        const lantern = document.createElement('div');
+        lantern.className = 'lantern';
+        lantern.style.left = `${Math.random() * 100}vw`;
+        lantern.style.animationDuration = `${Math.random() * 15 + 20}s`;
+        lantern.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(lantern);
+      }
+    }
+
+    // Animate skill bars
+    function animateSkills() {
+      const skillBars = document.querySelectorAll('.skill-progress');
+      skillBars.forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100 && !bar.classList.contains('animated')) {
+          const width = bar.getAttribute('data-width');
+          bar.style.width = width + '%';
+          bar.classList.add('animated');
+        }
+      });
+    }
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+      animateSkills();
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Form submission
+    document.querySelector('.contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Mensagem enviada com sucesso! Obrigada por entrar em contato.');
+      e.target.reset();
+    });
+
+    // Initialize
+    window.addEventListener('load', () => {
+      createCherryBlossoms();
+      createLanterns();
+      setTimeout(animateSkills, 100);
+    });
+  </script>
+</body>
+</html>
